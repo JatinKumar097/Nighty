@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="Plan a sample night-travel check-in.">
+  <title>Plan a trip — Afterlight</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="trips.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/><path d="m15.7 5.6.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5.5-1.2Z"/></svg></span>afterlight</a>
+      <nav class="nav" aria-label="Main navigation"><a href="plan.html" aria-current="page">Plan a trip</a><a href="trips.html">Check-in</a><a href="safety.html">Safety</a><button class="logout" type="button" data-logout>Sign out</button></nav>
+    </header>
+    <main>
+      <div class="page-heading"><div><p class="eyebrow">Your next journey</p><h1>Plan a trip</h1><p class="lede">Set your route and arrival time, then create a local check-in preview.</p></div><span class="demo-label">Demo mode</span></div>
+      <div class="layout">
+        <section class="panel">
+          <h2 class="panel-title">Trip details</h2>
+          <form id="trip-form" novalidate>
+            <div class="field"><label for="destination">Destination</label><input id="destination" name="destination" type="text" placeholder="e.g. Home, 24 Cedar Street" autocomplete="street-address" required></div>
+            <div class="field"><label for="trusted-contact">Trusted contact</label><input id="trusted-contact" name="trusted-contact" type="text" placeholder="e.g. Alex (sister)" required></div>
+            <div class="two-col">
+              <div class="field"><label for="dispatch-time">Departure time</label><input id="dispatch-time" name="dispatch-time" type="datetime-local" required></div>
+              <div class="field"><label for="arrival-time">Expected arrival</label><input id="arrival-time" name="arrival-time" type="datetime-local" required></div>
+            </div>
+            <div class="face-row">
+              <span class="face-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg></span>
+              <span class="face-copy"><strong>Face check-in preview</strong><span id="face-status">Simulation only. No camera or face data used.</span></span>
+              <button class="button secondary" id="face-check" type="button">Run simulation</button>
+            </div>
+            <p class="small-note">Face recognition is not implemented. This button only demonstrates a possible identity-check step.</p>
+            <hr class="divider">
+            <div class="info-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>This prototype stores trip details only in this browser. It does not share your location or contact anyone.</span></div>
+            <p class="form-message" id="trip-message" role="status" aria-live="polite"></p>
+            <button class="button full" id="start-trip" type="submit" disabled>Verify first, then start demo trip</button>
+          </form>
+        </section>
+        <aside>
+          <section class="panel"><h2 class="panel-title">How check-ins work</h2><div class="timeline"><div class="timeline-item is-active"><span class="timeline-mark"></span><div><strong>Plan your journey</strong><span>Add destination, dispatch, and expected arrival.</span></div></div><div class="timeline-item"><span class="timeline-mark"></span><div><strong>Check in on arrival</strong><span>Tap “I’m home” to finish the demo trip.</span></div></div><div class="timeline-item"><span class="timeline-mark"></span><div><strong>Preview missed check-in</strong><span>See how reminder and escalation screens could look.</span></div></div></div></section>
+          <section class="panel"><h2 class="panel-title">Demo boundary</h2><p class="small-note">The face check is simulated. Reminders, trusted-contact messages, police alerts, and emergency calls are never sent by this website.</p></section>
+        </aside>
+      </div>
+    </main>
+    <footer class="footer"><span>© 2026 Afterlight · Demo concept</span><span>Local browser demo</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

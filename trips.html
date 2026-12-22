@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="View your night-travel check-in status.">
+  <title>Check-in — Afterlight</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="trips.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/><path d="m15.7 5.6.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5.5-1.2Z"/></svg></span>afterlight</a>
+      <nav class="nav" aria-label="Main navigation"><a href="plan.html">Plan a trip</a><a href="trips.html" aria-current="page">Check-in</a><a href="safety.html">Safety</a><button class="logout" type="button" data-logout>Sign out</button></nav>
+    </header>
+    <main>
+      <div class="page-heading"><div><p class="eyebrow">Trip status</p><h1>Your check-in</h1><p class="lede">Track the sample journey and try the missed-check-in flow.</p></div><span class="demo-label">Demo mode</span></div>
+      <section class="panel" id="empty-state" hidden>
+        <h2 class="panel-title">No trip planned</h2><p class="lede">Create a sample trip first. It will appear here when you start it.</p><p style="margin:22px 0 0"><a class="button" href="plan.html">Plan a trip</a></p>
+      </section>
+      <div class="layout" id="trip-content" hidden>
+        <section class="panel">
+          <div class="trip-status" id="trip-status" data-stage="travel">On the way</div>
+          <p class="trip-destination" id="trip-destination"></p>
+          <p class="small-note" id="trip-route"></p>
+          <div class="trip-meta"><div class="trip-time"><small>Departure</small><strong id="trip-dispatch"></strong></div><div class="trip-time"><small>Expected arrival</small><strong id="trip-arrival"></strong></div></div>
+          <p class="trip-notice" id="trip-notice">Trip started. Check in when you arrive home.</p>
+          <div class="actions"><button class="button" id="arrived-button" type="button">I’m home</button><button class="button secondary" id="missed-button" type="button">Show missed check-in</button><button class="button secondary" id="new-trip" type="button">Plan another trip</button></div>
+          <p class="small-note">Demo timing: reminder after 15 seconds, then contact and SOS preview stages every 10 seconds. No messages or calls are sent.</p>
+        </section>
+        <aside>
+          <section class="panel"><h2 class="panel-title">Check-in sequence</h2><div class="timeline"><div class="timeline-item" data-timeline="reminder"><span class="timeline-mark"></span><div><strong>Arrival reminder</strong><span>Prompt to confirm you arrived.</span></div></div><div class="timeline-item" data-timeline="contact"><span class="timeline-mark"></span><div><strong>Trusted contact</strong><span>Preview of a message to your saved contact.</span></div></div><div class="timeline-item" data-timeline="sos"><span class="timeline-mark"></span><div><strong>Emergency options</strong><span>Preview only. No emergency service is contacted.</span></div></div></div></section>
+          <section class="panel"><h2 class="panel-title">Important</h2><p class="small-note">This is only a local prototype. Do not rely on it for personal safety or emergencies. Contact local emergency services directly if you need help.</p></section>
+        </aside>
+      </div>
+    </main>
+    <footer class="footer"><span>© 2026 Afterlight · Demo concept</span><span>Nothing is sent from this page</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

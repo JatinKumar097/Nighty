@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111110">
+  <meta name="description" content="Manage trusted-contact details for the Afterlight demo.">
+  <title>Safety settings — Afterlight</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="trips.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/><path d="m15.7 5.6.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5.5-1.2Z"/></svg></span>afterlight</a>
+      <nav class="nav" aria-label="Main navigation"><a href="plan.html">Plan a trip</a><a href="trips.html">Check-in</a><a href="safety.html" aria-current="page">Safety</a><button class="logout" type="button" data-logout>Sign out</button></nav>
+    </header>
+    <main>
+      <div class="page-heading"><div><p class="eyebrow">Your preferences</p><h1>Safety settings</h1><p class="lede">Manage the trusted-contact name used in the local escalation preview.</p></div><span class="demo-label">Demo mode</span></div>
+      <div class="layout">
+        <section class="panel">
+          <h2 class="panel-title">Trusted contact</h2>
+          <p class="small-note" style="margin:0 0 18px">This demo saves a contact name in this browser only. It does not store a phone number or send a message.</p>
+          <form id="contact-form">
+            <div class="field"><label for="contact-name">Contact name and relationship</label><input id="contact-name" name="contact-name" type="text" placeholder="e.g. Alex (sister)" required maxlength="70"></div>
+            <button class="button" type="submit">Save contact</button>
+          </form>
+          <hr class="divider">
+          <div class="contact-list"><div class="contact-row"><span>Saved for demo</span><span id="saved-contact">Not set</span></div><div class="contact-row"><span>Data location</span><span>This browser only</span></div></div>
+        </section>
+        <aside>
+          <section class="panel"><h2 class="panel-title">Demo safety limits</h2><div class="info-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v4m0 4h.01"/></svg><span>No live face recognition, location tracking, text messages, police alerts, or emergency calls are connected.</span></div><hr class="divider"><p class="small-note">This prototype is not monitored and should not be used to request help. For an emergency, contact local emergency services directly.</p></section>
+          <section class="panel"><h2 class="panel-title">Try the full journey</h2><p class="small-note">Plan a trip, view the active check-in, then use the missed-check-in preview to see the staged messages.</p><p style="margin:17px 0 0"><a class="button secondary" href="plan.html">Open trip planner</a></p></section>
+        </aside>
+      </div>
+    </main>
+    <footer class="footer"><span>© 2026 Afterlight · Demo concept</span><span>Safety settings are local only</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

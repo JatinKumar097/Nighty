@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#111110">
+	<meta name="description" content="A demo night-travel check-in service for getting home with a little more peace of mind.">
+	<title>Afterlight — Get there together</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			color-scheme: dark;
+			--ink: #111110;
+			--paper: #f5f3ef;
+			--muted: #aaa8a3;
+			--line: #343330;
+			--red: #ed493f;
+			--red-dark: #c83730;
+			font-family: "DM Sans", sans-serif;
+			font-synthesis: none;
+			text-rendering: optimizeLegibility;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			min-width: 320px;
+			min-height: 100vh;
+			margin: 0;
+			background: var(--ink);
+			color: var(--paper);
+		}
+
+		button, input { font: inherit; }
+		button { color: inherit; }
+
+		.shell {
+			display: grid;
+			min-height: 100vh;
+			grid-template-columns: minmax(390px, 0.88fr) minmax(460px, 1.12fr);
+		}
+
+		.form-side {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			padding: 34px clamp(32px, 6.1vw, 92px) 25px;
+			overflow: hidden;
+			background:
+				radial-gradient(ellipse at 8% 92%, rgba(237, 73, 63, .09), transparent 36%),
+				var(--ink);
+		}
+
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 11px;
+			width: fit-content;
+			color: var(--paper);
+			font-family: Manrope, sans-serif;
+			font-size: 19px;
+			font-weight: 800;
+			text-decoration: none;
+			letter-spacing: 0;
+		}
+
+		.brand-mark {
+			display: grid;
+			width: 34px;
+			height: 34px;
+			place-items: center;
+			border: 1px solid rgba(237, 73, 63, .62);
+			border-radius: 50%;
+			color: var(--red);
+		}
+
+		.brand-mark svg { width: 18px; height: 18px; }
+
+		.form-wrap {
+			width: 100%;
+			max-width: 390px;
+			margin: 54px auto 58px;
+			animation: arrive .7s cubic-bezier(.2,.7,.2,1) both;
+		}
+
+		.eyebrow {
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			margin: 0 0 20px;
+			color: #d8d5cf;
+			font-size: 11px;
+			font-weight: 700;
+			letter-spacing: .13em;
+			text-transform: uppercase;
+		}
+
+		.eyebrow::before {
+			width: 18px;
+			height: 2px;
+			background: var(--red);
+			content: "";
+		}
+
+		h1 {
+			margin: 0;
+			font-family: Manrope, sans-serif;
+			font-size: clamp(34px, 3.4vw, 46px);
+			font-weight: 600;
+			line-height: 1.13;
+			letter-spacing: 0;
+		}
+
+		.intro {
+			margin: 13px 0 30px;
+			color: #aaa8a3;
+			font-size: 14px;
+			line-height: 1.7;
+		}
+
+		.field { margin-bottom: 17px; }
+
+		.field label {
+			display: block;
+			margin-bottom: 8px;
+			color: #e7e4de;
+			font-size: 12px;
+			font-weight: 600;
+		}
+
+		.input-wrap { position: relative; }
+
+		.field input {
+			width: 100%;
+			height: 49px;
+			padding: 0 14px;
+			border: 1px solid #393835;
+			border-radius: 4px;
+			outline: none;
+			background: #191918;
+			color: var(--paper);
+			font-size: 13px;
+			transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+		}
+
+		.field input::placeholder { color: #777570; }
+		.field input:hover { border-color: #5a5853; }
+		.field input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(237, 73, 63, .12); }
+		.field input[ type="password" ], .field input[name="password"] { padding-right: 54px; }
+
+		.reveal {
+			position: absolute;
+			top: 50%;
+			right: 12px;
+			padding: 5px;
+			transform: translateY(-50%);
+			border: 0;
+			background: transparent;
+			color: #aaa8a3;
+			cursor: pointer;
+			font-size: 11px;
+			font-weight: 600;
+		}
+
+		.reveal:hover { color: white; }
+
+		.form-options {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			margin: 5px 0 23px;
+			font-size: 12px;
+		}
+
+		.remember {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			color: #c3c0ba;
+			cursor: pointer;
+		}
+
+		.remember input {
+			width: 15px;
+			height: 15px;
+			margin: 0;
+			accent-color: var(--red);
+		}
+
+		.text-button {
+			padding: 0;
+			border: 0;
+			background: transparent;
+			color: #e87971;
+			cursor: pointer;
+			font-size: 12px;
+			text-decoration: none;
+		}
+
+		.text-button:hover { color: #ffaca6; }
+
+		.submit {
+			display: flex;
+			width: 100%;
+			height: 49px;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			border: 1px solid var(--red);
+			border-radius: 4px;
+			background: var(--red);
+			color: #fff;
+			cursor: pointer;
+			font-size: 13px;
+			font-weight: 700;
+			transition: background .18s ease, transform .18s ease, border-color .18s ease;
+		}
+
+		.submit:hover { transform: translateY(-1px); border-color: #f25d53; background: #f25d53; }
+		.submit:active { transform: translateY(0); }
+		.submit svg { width: 16px; height: 16px; }
+
+		.form-message {
+			min-height: 19px;
+			margin: 10px 0 0;
+			color: #f2938c;
+			font-size: 12px;
+			line-height: 1.5;
+		}
+
+		.form-note {
+			display: flex;
+			gap: 9px;
+			margin: 12px 0 0;
+			color: #85827c;
+			font-size: 11px;
+			line-height: 1.6;
+		}
+
+		.form-note svg { width: 14px; height: 14px; flex: 0 0 auto; margin-top: 1px; color: #cf6a63; }
+
+		.create-line {
+			margin: 25px 0 0;
+			color: #aaa8a3;
+			font-size: 12px;
+			text-align: center;
+		}
+
+		.create-line button { margin-left: 4px; font-weight: 700; }
+
+		.footer {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px;
+			color: #777570;
+			font-size: 10px;
+		}
+
+		.footer-links { display: flex; gap: 16px; }
+		.footer a { color: inherit; text-decoration: none; }
+		.footer a:hover { color: #d6d2cb; }
+
+		.visual {
+			position: relative;
+			min-height: 640px;
+			overflow: hidden;
+			background: #242322;
+			isolation: isolate;
+		}
+
+		.visual::before {
+			position: absolute;
+			z-index: -2;
+			inset: 0;
+			background-image: url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85");
+			background-position: center;
+			background-size: cover;
+			content: "";
+			animation: image-in 1.2s ease-out both;
+		}
+
+		.visual::after {
+			position: absolute;
+			z-index: -1;
+			inset: 0;
+			background: linear-gradient(180deg, rgba(10, 10, 10, .05) 16%, rgba(10, 10, 10, .08) 44%, rgba(10, 10, 10, .77) 100%), linear-gradient(90deg, rgba(10, 10, 10, .12), transparent 45%);
+			content: "";
+		}
+
+		.visual-top {
+			position: absolute;
+			top: 34px;
+			right: 38px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 9px 12px;
+			border: 1px solid rgba(255,255,255,.25);
+			border-radius: 3px;
+			background: rgba(15,15,15,.33);
+			color: rgba(255,255,255,.88);
+			font-size: 10px;
+			font-weight: 600;
+			backdrop-filter: blur(10px);
+		}
+
+		.live-dot {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: #f05a50;
+			box-shadow: 0 0 11px rgba(240,90,80,.75);
+			animation: pulse 2s ease-in-out infinite;
+		}
+
+		.visual-copy {
+			position: absolute;
+			right: clamp(34px, 6.5vw, 94px);
+			bottom: clamp(38px, 7vh, 72px);
+			left: clamp(34px, 6.5vw, 94px);
+			max-width: 510px;
+			animation: arrive .8s .15s cubic-bezier(.2,.7,.2,1) both;
+		}
+
+		.visual-kicker {
+			display: flex;
+			align-items: center;
+			gap: 9px;
+			margin: 0 0 16px;
+			color: #ffaca6;
+			font-size: 10px;
+			font-weight: 700;
+			letter-spacing: .14em;
+			text-transform: uppercase;
+		}
+
+		.visual-kicker svg { width: 15px; height: 15px; }
+
+		.visual h2 {
+			max-width: 480px;
+			margin: 0;
+			font-family: Manrope, sans-serif;
+			font-size: clamp(36px, 5.2vw, 66px);
+			font-weight: 600;
+			line-height: 1.03;
+			letter-spacing: 0;
+		}
+
+		.visual-copy > p:not(.visual-kicker) {
+			max-width: 350px;
+			margin: 18px 0 0;
+			color: rgba(255,255,255,.77);
+			font-size: 13px;
+			line-height: 1.7;
+		}
+
+		.image-credit {
+			position: absolute;
+			right: 38px;
+			bottom: 19px;
+			color: rgba(255,255,255,.55);
+			font-size: 9px;
+		}
+
+		.demo-state { display: none; }
+		.shell.is-signed-in .form-wrap { display: none; }
+		.shell.is-signed-in .demo-state {
+			display: block;
+			width: 100%;
+			max-width: 390px;
+			margin: 54px auto;
+			animation: arrive .5s cubic-bezier(.2,.7,.2,1) both;
+		}
+
+		.success-mark {
+			display: grid;
+			width: 48px;
+			height: 48px;
+			margin-bottom: 25px;
+			place-items: center;
+			border: 1px solid rgba(237,73,63,.65);
+			border-radius: 50%;
+			color: var(--red);
+		}
+
+		.success-mark svg { width: 23px; height: 23px; }
+
+		.demo-state h1 { font-size: 36px; }
+		.demo-state .intro { margin-bottom: 25px; }
+
+		.trip-setup, .trip-live {
+			padding: 18px;
+			border: 1px solid #3a3935;
+			background: rgba(255,255,255,.025);
+		}
+
+		.trip-setup .field { margin-bottom: 13px; }
+		.trip-setup .field input { height: 43px; }
+		.trip-setup .field label { font-size: 11px; }
+		.trip-setup input[type="datetime-local"] { color-scheme: dark; }
+
+		.trip-fields {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 10px;
+		}
+
+		.face-check {
+			display: flex;
+			align-items: center;
+			gap: 11px;
+			margin: 6px 0 14px;
+			padding: 12px;
+			border: 1px solid #393835;
+			background: #191918;
+		}
+
+		.face-icon {
+			display: grid;
+			width: 34px;
+			height: 34px;
+			flex: 0 0 auto;
+			place-items: center;
+			border: 1px solid #5a3c39;
+			border-radius: 50%;
+			color: #f07a72;
+		}
+
+		.face-icon svg { width: 18px; height: 18px; }
+		.face-copy { min-width: 0; flex: 1; }
+		.face-copy strong { display: block; color: #e9e6e0; font-size: 11px; }
+		.face-copy span { display: block; margin-top: 3px; color: #8f8c86; font-size: 10px; line-height: 1.4; }
+
+		.face-button {
+			padding: 7px 8px;
+			border: 1px solid #4c4842;
+			border-radius: 3px;
+			background: transparent;
+			color: #e2dfd9;
+			cursor: pointer;
+			font-size: 10px;
+			font-weight: 600;
+			white-space: nowrap;
+		}
+
+		.face-button:hover { border-color: var(--red); }
+		.face-button:disabled { color: #ef948d; cursor: default; }
+		.demo-disclaimer { margin: 0 0 13px; color: #88857f; font-size: 10px; line-height: 1.5; }
+
+		.trip-live { margin: 16px 0; }
+		.trip-live[hidden], .trip-setup[hidden] { display: none; }
+		.trip-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+		.trip-heading strong { color: #f0ede7; font-size: 13px; }
+		.trip-status { display: inline-flex; align-items: center; gap: 7px; color: #d9d5ce; font-size: 10px; }
+		.trip-status::before { width: 7px; height: 7px; border-radius: 50%; background: #e4b55b; content: ""; }
+		.trip-status[data-stage="reminder"]::before { background: #f0a84b; }
+		.trip-status[data-stage="contact"]::before, .trip-status[data-stage="sos"]::before { background: var(--red); }
+		.trip-route { margin: 14px 0; color: #c7c3bc; font-size: 12px; line-height: 1.6; }
+		.trip-times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+		.trip-time { padding: 10px; background: rgba(255,255,255,.035); }
+		.trip-time small { display: block; color: #939089; font-size: 9px; text-transform: uppercase; }
+		.trip-time strong { display: block; margin-top: 5px; color: #eeeae4; font-size: 11px; }
+		.trip-notice { min-height: 41px; margin: 12px 0; color: #d9d5ce; font-size: 11px; line-height: 1.55; }
+		.trip-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+		.trip-actions .submit, .trip-actions .reset-demo { height: 41px; font-size: 10px; }
+		.trip-actions .submit { gap: 5px; }
+		.trip-actions .reset-demo { padding: 0 7px; }
+		.trip-actions button:disabled { opacity: .5; cursor: default; transform: none; }
+		.trip-footnote { margin: 12px 0 0; color: #85827c; font-size: 9px; line-height: 1.5; }
+
+		.checkin-preview {
+			margin: 23px 0 20px;
+			padding: 18px;
+			border: 1px solid #3a3935;
+			border-left: 2px solid var(--red);
+			background: rgba(255,255,255,.025);
+		}
+
+		.checkin-preview small {
+			color: #aaa8a3;
+			font-size: 10px;
+			font-weight: 700;
+			letter-spacing: .1em;
+			text-transform: uppercase;
+		}
+
+		.checkin-preview p { margin: 9px 0 0; color: #f2efea; font-size: 14px; line-height: 1.55; }
+
+		.reset-demo {
+			width: 100%;
+			height: 45px;
+			border: 1px solid #44423e;
+			border-radius: 4px;
+			background: transparent;
+			color: #d1cec7;
+			cursor: pointer;
+			font-size: 12px;
+			font-weight: 600;
+		}
+
+		.reset-demo:hover { border-color: #79756e; color: white; }
+
+		@keyframes arrive {
+			from { opacity: 0; transform: translateY(12px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		@keyframes image-in {
+			from { opacity: .65; transform: scale(1.035); }
+			to { opacity: 1; transform: scale(1); }
+		}
+
+		@keyframes pulse {
+			50% { opacity: .5; box-shadow: 0 0 4px rgba(240,90,80,.4); }
+		}
+
+		@media (max-width: 900px) {
+			.shell { grid-template-columns: minmax(340px, .95fr) minmax(340px, 1.05fr); }
+			.form-side { padding-right: 38px; padding-left: 38px; }
+			.visual-copy { right: 36px; left: 36px; }
+			.visual h2 { font-size: clamp(36px, 5vw, 54px); }
+		}
+
+		@media (max-width: 700px) {
+			.shell { display: flex; min-height: 100vh; flex-direction: column; }
+			.form-side { min-height: 100vh; padding: 24px 25px 20px; }
+			.brand { font-size: 17px; }
+			.form-wrap, .shell.is-signed-in .demo-state { margin: 48px auto; }
+			.visual { display: none; }
+			.footer { font-size: 9px; }
+			h1 { font-size: 38px; }
+		}
+
+		@media (max-width: 380px) {
+			.form-side { padding-right: 19px; padding-left: 19px; }
+			.form-options { font-size: 11px; }
+			h1 { font-size: 34px; }
+			.trip-fields { grid-template-columns: 1fr; gap: 0; }
+			.face-check { align-items: flex-start; flex-wrap: wrap; }
+			.face-button { margin-left: 45px; }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+		}
+	</style>
+</head>
+<body>
+	<main class="shell" id="app">
+		<section class="form-side" aria-label="Sign in">
+			<a class="brand" href="#" aria-label="Afterlight home">
+				<span class="brand-mark" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/><path d="m15.7 5.6.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5.5-1.2Z"/></svg>
+				</span>
+				afterlight
+			</a>
+
+			<div class="form-wrap">
+				<p class="eyebrow">A little less alone out there</p>
+				<h1>Good evening.<br>Welcome back.</h1>
+				<p class="intro">Sign in to plan a trip, share your route, and let someone know when you’re home.</p>
+
+				<form id="login-form" novalidate>
+					<div class="field">
+						<label for="email">Email address</label>
+						<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+					</div>
+
+					<div class="field">
+						<label for="password">Password</label>
+						<div class="input-wrap">
+							<input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="4">
+							<button class="reveal" id="toggle-password" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+						</div>
+					</div>
+
+					<div class="form-options">
+						<label class="remember"><input type="checkbox" name="remember"> Remember me</label>
+						<button class="text-button" id="forgot-password" type="button">Forgot password?</button>
+					</div>
+
+					<button class="submit" type="submit">
+						Sign in
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+					</button>
+					<p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+					<p class="form-note">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+						Demo only. No account is created and no trip or alert is sent.
+					</p>
+					<p class="create-line">New around here? <button class="text-button" id="create-account" type="button">Create an account</button></p>
+				</form>
+			</div>
+
+			<div class="demo-state" id="demo-state" aria-live="polite">
+				<p class="eyebrow">Demo trip planner</p>
+				<h1>Make a plan.<br>Get home safe.</h1>
+				<p class="intro">Set up a sample journey. This prototype uses no camera and sends no real alerts.</p>
+				<form class="trip-setup" id="trip-form">
+					<div class="field">
+						<label for="destination">Where are you heading?</label>
+						<input id="destination" name="destination" type="text" placeholder="e.g. Home, 24 Cedar Street" required>
+					</div>
+					<div class="field">
+						<label for="trusted-contact">Trusted contact</label>
+						<input id="trusted-contact" name="trusted-contact" type="text" placeholder="e.g. Alex (sister)" required>
+					</div>
+					<div class="trip-fields">
+						<div class="field">
+							<label for="dispatch-time">Leaving at</label>
+							<input id="dispatch-time" name="dispatch-time" type="datetime-local" required>
+						</div>
+						<div class="field">
+							<label for="arrival-time">Expected home</label>
+							<input id="arrival-time" name="arrival-time" type="datetime-local" required>
+						</div>
+					</div>
+					<div class="face-check">
+						<span class="face-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg></span>
+						<span class="face-copy"><strong>Face check-in</strong><span id="face-status">Simulated only. No camera or face data used.</span></span>
+						<button class="face-button" id="face-check" type="button">Run simulation</button>
+					</div>
+					<p class="demo-disclaimer">Face recognition is not implemented. This button only demonstrates a possible identity-check step.</p>
+					<button class="submit" id="start-trip" type="submit" disabled>Verify first, then start trip</button>
+					<p class="form-message" id="trip-message" role="status" aria-live="polite"></p>
+				</form>
+				<section class="trip-live" id="trip-live" aria-live="polite" hidden>
+					<div class="trip-heading"><strong id="trip-title">Trip in progress</strong><span class="trip-status" id="trip-status" data-stage="travel">On the way</span></div>
+					<p class="trip-route" id="trip-route"></p>
+					<div class="trip-times">
+						<div class="trip-time"><small>Dispatch</small><strong id="trip-dispatch"></strong></div>
+						<div class="trip-time"><small>Expected arrival</small><strong id="trip-arrival"></strong></div>
+					</div>
+					<p class="trip-notice" id="trip-notice">When you arrive, tap “I’m home” to complete this sample check-in.</p>
+					<div class="trip-actions">
+						<button class="submit" id="arrived-button" type="button">I’m home</button>
+						<button class="reset-demo" id="missed-button" type="button">Show missed check-in</button>
+					</div>
+					<p class="trip-footnote">Demo timing is accelerated: if you do not check in, a reminder preview begins after 15 seconds, followed by contact and SOS previews. No messages or emergency calls are sent.</p>
+				</section>
+				<button class="reset-demo" id="back-to-login" type="button">Back to sign in</button>
+			</div>
+
+			<footer class="footer">
+				<span>© 2026 Afterlight · Demo concept</span>
+				<span class="footer-links"><a href="#privacy">Privacy</a><a href="#safety">Safety</a></span>
+			</footer>
+		</section>
+
+		<aside class="visual" aria-label="Night sky over the city">
+			<div class="visual-top"><span class="live-dot" aria-hidden="true"></span> Your night, your pace</div>
+			<div class="visual-copy">
+				<p class="visual-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v4l2.5 1.5"/></svg> A softer landing after dark</p>
+				<h2>Get there.<br>Let them know.</h2>
+				<p>For the late study session, the closing shift, and every journey home in between.</p>
+			</div>
+			<span class="image-credit">Night sky over the city · Unsplash</span>
+		</aside>
+	</main>
+
+	<script>
+		const form = document.querySelector("#login-form");
+		const emailInput = document.querySelector("#email");
+		const passwordInput = document.querySelector("#password");
+		const formMessage = document.querySelector("#form-message");
+		const togglePassword = document.querySelector("#toggle-password");
+
+		togglePassword.addEventListener("click", () => {
+			const showing = passwordInput.type === "password";
+			passwordInput.type = showing ? "text" : "password";
+			togglePassword.textContent = showing ? "Hide" : "Show";
+			togglePassword.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+			togglePassword.setAttribute("aria-pressed", String(showing));
+			passwordInput.focus();
+		});
+
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			formMessage.textContent = "";
+
+			if (!emailInput.validity.valid) {
+				formMessage.textContent = emailInput.value ? "Enter a valid email address." : "Enter your email address to continue.";
+				emailInput.focus();
+				return;
+			}
+
+			if (passwordInput.value.length < 4) {
+				formMessage.textContent = "Enter a password with at least 4 characters.";
+				passwordInput.focus();
+				return;
+			}
+
+			localStorage.setItem("afterlight-demo-user", JSON.stringify({ email: emailInput.value.trim() }));
+			window.location.href = "plan.html";
+		});
+
+		document.querySelector("#forgot-password").addEventListener("click", () => {
+			formMessage.textContent = "Password recovery is not connected in this demo.";
+		});
+
+		document.querySelector("#create-account").addEventListener("click", () => {
+			formMessage.textContent = "Account creation is not connected in this demo.";
+		});
+	</script>
+</body>
+</html>
